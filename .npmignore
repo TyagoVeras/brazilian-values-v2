@@ -1,0 +1,33 @@
+# Source files
+src/
+test/
+
+# Config files
+tsconfig.json
+tsconfig.build.json
+tsup.config.ts
+vitest.config.ts
+ava.config.js
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.github/
+.vscode/
+
+# Documentation (keep README)
+CONTRIBUTING.md
+
+# Build artifacts
+*.log
+*.tmp
+*.temp
+.cache/
+node_modules/
+coverage/
+
+# Docker
+Dockerfile
+.dockerignore

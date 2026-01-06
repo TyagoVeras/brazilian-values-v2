@@ -1,0 +1,64 @@
+{
+  "name": "brazilian-values-v2",
+  "version": "1.0.0",
+  "sideEffects": false,
+  "description": "Validates and formats brazilian values, like money (BRL), CPF, CNPJ, dates etc. Fork of the abandoned brazilian-values package.",
+  "keywords": [
+    "brazilian",
+    "formatters",
+    "validators",
+    "RG",
+    "CPF",
+    "CNPJ",
+    "real",
+    "BRL"
+  ],
+  "files": [
+    "dist"
+  ],
+  "author": {
+    "name": "Tyago Veras",
+    "url": "https://github.com/tyagoveras",
+    "email": "tyagoveras@gmail.com"
+  },
+  "license": "MIT",
+  "main": "./dist/brazilian-values.js",
+  "module": "./dist/brazilian-values.mjs",
+  "types": "./dist/brazilian-values.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/brazilian-values.d.ts",
+      "import": "./dist/brazilian-values.mjs",
+      "require": "./dist/brazilian-values.js"
+    }
+  },
+  "scripts": {
+    "test": "pnpm run test:types && pnpm run test:unit",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "test:types": "tsc --noEmit",
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "example": "tsx example.ts",
+    "prepublishOnly": "pnpm run test && pnpm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tyagoveras/brazilian-values-v2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tyagoveras/brazilian-values-v2/issues"
+  },
+  "homepage": "https://github.com/tyagoveras/brazilian-values-v2#readme",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
