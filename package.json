@@ -1,6 +1,6 @@
 {
   "name": "brazilian-values-v2",
-  "version": "1.1.0",
+  "version": "1.0.5",
   "sideEffects": false,
   "description": "Validates and formats brazilian values, like money (BRL), CPF, CNPJ (numeric and alphanumeric), dates etc. Fork of the abandoned brazilian-values package.",
   "keywords": [
