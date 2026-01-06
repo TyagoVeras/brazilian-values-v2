@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Suporte para CNPJs alfanuméricos (válidos a partir de 2026)
+- Nova função `isCNPJAlphanumeric()` para validar CNPJs alfanuméricos
+- Nova função `formatToCNPJAlphanumeric()` para formatar CNPJs alfanuméricos
+- Novo helper `mapToAlphanumeric()` para processar strings alfanuméricas
+
+### Changed
+
+- `isCNPJ()` agora aceita tanto CNPJs numéricos quanto alfanuméricos
+- `isCPFOrCNPJ()` agora aceita CNPJs alfanuméricos
+- `formatToCPFOrCNPJ()` agora detecta e formata automaticamente CNPJs alfanuméricos
+- Documentação atualizada (README.md e README.en.md) com exemplos de CNPJs alfanuméricos
+- Arquivo de exemplos (example.ts) atualizado com demonstrações de CNPJs alfanuméricos
+
 ## [1.0.0] - 2026-01-06
 
 ### Added

@@ -48,7 +48,7 @@ Os pacotes desse módulo também estão disponíveis nas CDNs [JSDelivr](https:/
 `brazilian-values` fornece funções para lidar com formatação, validação e conversão de valores brasileiros. Todas essas funções podem ser importadas do pacote.
 
 ```js
-import { isCNPJ, isCNPJAlphanumeric, formatToCNPJ } from "brazilian-values";
+import { isCNPJ, isCNPJAlphanumeric, formatToCNPJ } from "brazilian-values-v2";
 
 const value = "12727442000113";
 
@@ -70,6 +70,7 @@ if (!isCNPJAlphanumeric(alphanumericValue))
 - [`formatToCapitalized`](#formattocapitalized)
 - [`formatToCEP`](#formattocep)
 - [`formatToCNPJ`](#formattocnpj)
+- [`formatToCNPJAlphanumeric`](#formattocnpjalphanumeric)
 - [`formatToCAEPF`](#formattocaepf)
 - [`formatToCPF`](#formattocpf)
 - [`formatToCPFOrCNPJ`](#formattocpforcnpj)
@@ -164,7 +165,9 @@ formatToCEP("02999");
 
 #### `formatToCNPJ`
 
-Formata uma `string` que contém números em CNPJ.
+Formata uma `string` que contém números em CNPJ numérico.
+
+> Para formatar CNPJs alfanuméricos, use [`formatToCNPJAlphanumeric`](#formattocnpjalphanumeric).
 
 ```js
 formatToCNPJ("128781");
@@ -175,6 +178,27 @@ formatToCNPJ("32284981000138");
 
 formatToCNPJ("00.0.000.00.00--00-00");
 //=> '00.000.000/0000-00'
+```
+
+#### `formatToCNPJAlphanumeric`
+
+Formata uma `string` que contém caracteres alfanuméricos em CNPJ alfanumérico.
+Suporta tanto CNPJs numéricos quanto alfanuméricos no formato `AA.AAA.AAA/AAAA-99`.
+
+> A partir de 2026, CNPJs poderão conter letras nos primeiros 12 caracteres.
+
+```js
+formatToCNPJAlphanumeric("AB12CD34EF5602");
+//=> 'AB.12C.D34/EF56-02'
+
+formatToCNPJAlphanumeric("ab12cd34ef5602");
+//=> 'AB.12C.D34/EF56-02' (converte automaticamente para maiúsculas)
+
+formatToCNPJAlphanumeric("AB.12C.D34/EF56-02");
+//=> 'AB.12C.D34/EF56-02'
+
+formatToCNPJAlphanumeric("32284981000138");
+//=> '32.284.981/0001-38' (também funciona com CNPJs numéricos)
 ```
 
 #### `formatToCAEPF`
@@ -209,17 +233,21 @@ formatToCPF("366.418.768-70");
 
 #### `formatToCPFOrCNPJ`
 
-Formata uma `string` que contém números em CPF ou CNPJ dependendo da quantidade de caracteres.
+Formata uma `string` em CPF ou CNPJ dependendo do conteúdo.
+Detecta automaticamente se é CPF, CNPJ numérico ou CNPJ alfanumérico.
 
 ```js
 formatToCPFOrCNPJ("00000000");
 //=> '000.000.00'
 
 formatToCPFOrCNPJ("366.418.768-70");
-//=> '366.418.768-70'
+//=> '366.418.768-70' (CPF)
 
 formatToCPFOrCNPJ("32284981000138");
-//=> '32.284.981/0001-38'
+//=> '32.284.981/0001-38' (CNPJ numérico)
+
+formatToCPFOrCNPJ("AB12CD34EF5602");
+//=> 'AB.12C.D34/EF56-02' (CNPJ alfanumérico)
 
 formatToCPFOrCNPJ("00.0.000.00.00--00-00");
 //=> '00.000.000/0000-00'
@@ -427,16 +455,23 @@ isCEP("1982891928981982198");
 
 #### `isCNPJ`
 
-Verifica se é um CNPJ válido.
+Verifica se é um CNPJ válido (numérico ou alfanumérico).
+Aceita tanto CNPJs numéricos tradicionais quanto os novos CNPJs alfanuméricos (válidos a partir de 2026).
 
-> Relacionado: [`isCPFOrCNPJ`](#iscpforcnpj).
+> Relacionado: [`isCPFOrCNPJ`](#iscpforcnpj), [`isCNPJAlphanumeric`](#iscnpjalphanumeric).
 
 ```js
 isCNPJ("41142260000189");
-//=> true
+//=> true (CNPJ numérico)
 
 isCNPJ("45.723.174/0001-10");
-//=> true
+//=> true (CNPJ numérico formatado)
+
+isCNPJ("AB12CD34EF5602");
+//=> true (CNPJ alfanumérico)
+
+isCNPJ("AB.12C.D34/EF56-02");
+//=> true (CNPJ alfanumérico formatado)
 
 isCNPJ("411407182");
 //=> false
@@ -506,16 +541,16 @@ isCPF("11111111111");
 
 #### `isCPFOrCNPJ`
 
-Verifica se é um CPF ou um CNPJ válido.
+Verifica se é um CPF ou um CNPJ válido (numérico ou alfanumérico).
 
-> Relacionado: [`isCPF`](#iscpf), [`isCNPJ`](#iscnpj).
+> Relacionado: [`isCPF`](#iscpf), [`isCNPJ`](#iscnpj), [`isCNPJAlphanumeric`](#iscnpjalphanumeric).
 
 ```js
 isCPFOrCNPJ("366.418.768-70");
-//=> true
+//=> true (CPF)
 
 isCPFOrCNPJ("36641876870");
-//=> true
+//=> true (CPF)
 
 isCPFOrCNPJ("213.198.013-20");
 //=> false
@@ -527,10 +562,16 @@ isCPFOrCNPJ("11111111111");
 //=> false
 
 isCPFOrCNPJ("41142260000189");
-//=> true
+//=> true (CNPJ numérico)
 
 isCPFOrCNPJ("45.723.174/0001-10");
-//=> true
+//=> true (CNPJ numérico)
+
+isCPFOrCNPJ("AB12CD34EF5602");
+//=> true (CNPJ alfanumérico)
+
+isCPFOrCNPJ("AB.12C.D34/EF56-02");
+//=> true (CNPJ alfanumérico)
 
 isCPFOrCNPJ("411407182");
 //=> false
