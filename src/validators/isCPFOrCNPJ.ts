@@ -1,10 +1,12 @@
-import isCPF, { CPF_PATTERN } from "./isCPF";
 import isCNPJ, { CNPJ_PATTERN } from "./isCNPJ";
+import { CNPJ_ALPHANUMERIC_PATTERN } from "./isCNPJAlphanumeric";
+import isCPF, { CPF_PATTERN } from "./isCPF";
 
-const PATTERNS = [CPF_PATTERN, CNPJ_PATTERN];
+const PATTERNS = [CPF_PATTERN, CNPJ_PATTERN, CNPJ_ALPHANUMERIC_PATTERN];
 
 /**
- * Check if a value is a valid CPF or CNPJ
+ * Check if a value is a valid CPF or CNPJ (numeric or alphanumeric)
+ * Accepts traditional numeric CPFs and CNPJs, as well as new alphanumeric CNPJs (valid from 2026).
  * @example ```js
  * isCPFOrCNPJ('366.418.768-70')
  * //=> true
@@ -27,6 +29,12 @@ const PATTERNS = [CPF_PATTERN, CNPJ_PATTERN];
  * isCPFOrCNPJ('45.723.174/0001-10')
  * //=> true
  *
+ * isCPFOrCNPJ('AB12CD34EF5602')
+ * //=> true
+ *
+ * isCPFOrCNPJ('AB.12C.D34/EF56-02')
+ * //=> true
+ *
  * isCPFOrCNPJ('411407182')
  * //=> false
  *
@@ -40,7 +48,11 @@ const isCPFOrCNPJ = (value: string): boolean => {
 
   if (!matches.includes(true)) return false;
 
-  return matches[0] ? isCPF(value) : isCNPJ(value);
+  // If it matches CPF pattern, validate as CPF
+  if (matches[0]) return isCPF(value);
+
+  // Otherwise, validate as CNPJ (numeric or alphanumeric)
+  return isCNPJ(value);
 };
 
 export default isCPFOrCNPJ;

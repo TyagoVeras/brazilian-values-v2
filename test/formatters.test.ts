@@ -4,6 +4,7 @@ import {
   formatToCAEPF,
   formatToCEP,
   formatToCNPJ,
+  formatToCNPJAlphanumeric,
   formatToCPF,
   formatToCPFOrCNPJ,
   formatToCapitalized,
@@ -82,6 +83,22 @@ describe("Formatters", () => {
     expect(formatToCNPJ("00.0.000.00.00--00-00")).toBe("00.000.000/0000-00");
   });
 
+  test("formatToCNPJAlphanumeric", () => {
+    expect(formatToCNPJAlphanumeric("AB12CD34EF5602")).toBe(
+      "AB.12C.D34/EF56-02"
+    );
+    expect(formatToCNPJAlphanumeric("AB.12C.D34/EF56-02")).toBe(
+      "AB.12C.D34/EF56-02"
+    );
+    expect(formatToCNPJAlphanumeric("ab12cd34ef5602")).toBe(
+      "AB.12C.D34/EF56-02"
+    );
+    expect(formatToCNPJAlphanumeric("32284981000138")).toBe(
+      "32.284.981/0001-38"
+    );
+    expect(formatToCNPJAlphanumeric("XY987")).toBe("XY.987");
+  });
+
   test("formatToCPF", () => {
     expect(formatToCPF("00000000000")).toBe("000.000.000-00");
     expect(formatToCPF("00000000")).toBe("000.000.00");
@@ -96,6 +113,9 @@ describe("Formatters", () => {
     expect(formatToCPFOrCNPJ("00.0.000.00.00--00-00")).toBe(
       "00.000.000/0000-00"
     );
+    // Alphanumeric CNPJ tests
+    expect(formatToCPFOrCNPJ("AB12CD34EF5602")).toBe("AB.12C.D34/EF56-02");
+    expect(formatToCPFOrCNPJ("ab12cd34ef5602")).toBe("AB.12C.D34/EF56-02");
   });
 
   test("formatToDate", () => {

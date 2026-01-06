@@ -3,6 +3,7 @@ export { default as formatToCAEPF } from "./formatToCAEPF";
 export { default as formatToCapitalized } from "./formatToCapitalized";
 export { default as formatToCEP } from "./formatToCEP";
 export { default as formatToCNPJ } from "./formatToCNPJ";
+export { default as formatToCNPJAlphanumeric } from "./formatToCNPJAlphanumeric";
 export { default as formatToCPF } from "./formatToCPF";
 export { default as formatToCPFOrCNPJ } from "./formatToCPFOrCNPJ";
 export { default as formatToDate } from "./formatToDate";

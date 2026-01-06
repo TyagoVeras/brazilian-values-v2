@@ -28,6 +28,10 @@ describe("Validators", () => {
     expect(isCNPJ("41142260007182")).toBe(false);
     expect(isCNPJ("19.981.127/0001-10")).toBe(false);
     expect(isCNPJ("64.637.agsvs009/0001-90")).toBe(false);
+    // Alphanumeric CNPJ tests
+    expect(isCNPJ("AB12CD34EF5602")).toBe(true);
+    expect(isCNPJ("AB.12C.D34/EF56-02")).toBe(true);
+    expect(isCNPJ("AB12CD34EF5600")).toBe(false);
   });
 
   test("isCNPJAlphanumeric", () => {
@@ -74,6 +78,10 @@ describe("Validators", () => {
     expect(isCPFOrCNPJ("111.111.111-11")).toBe(false);
     expect(isCPFOrCNPJ("UHASHUISIH910")).toBe(false);
     expect(isCPFOrCNPJ("366.41askaosoa8.768-70")).toBe(false);
+    // Alphanumeric CNPJ tests
+    expect(isCPFOrCNPJ("AB12CD34EF5602")).toBe(true);
+    expect(isCPFOrCNPJ("AB.12C.D34/EF56-02")).toBe(true);
+    expect(isCPFOrCNPJ("AB12CD34EF5600")).toBe(false);
   });
 
   test("isDate", () => {
